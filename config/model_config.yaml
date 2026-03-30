@@ -1,0 +1,58 @@
+model:
+  path: "yolov8n.pt"
+  confidence_threshold: 0.4
+  nms_threshold: 0.45
+  device: "auto"  # auto | cpu | cuda | mps
+  input_size: 640
+  half_precision: false
+
+dataset:
+  name: "custom_objects"
+  root: "./data"
+  train: "images/train"
+  val: "images/val"
+  test: "images/test"
+  classes:
+    - "person"
+    - "vehicle"
+    - "package"
+    - "safety_vest"
+    - "hardhat"
+  num_classes: 5
+
+training:
+  epochs: 50
+  batch_size: 16
+  learning_rate: 0.001
+  weight_decay: 0.0005
+  warmup_epochs: 3
+  optimizer: "AdamW"
+  scheduler: "cosine"
+  patience: 10  # early stopping
+  save_period: 5
+  augmentation:
+    hsv_h: 0.015
+    hsv_s: 0.7
+    hsv_v: 0.4
+    degrees: 10.0
+    translate: 0.1
+    scale: 0.5
+    shear: 2.0
+    flipud: 0.0
+    fliplr: 0.5
+    mosaic: 1.0
+    mixup: 0.1
+
+api:
+  host: "0.0.0.0"
+  port: 8000
+  max_upload_size_mb: 10
+  workers: 1
+  cors_origins:
+    - "*"
+
+video:
+  max_fps: 30
+  output_codec: "mp4v"
+  tracker_max_disappeared: 20
+  tracker_max_distance: 50
